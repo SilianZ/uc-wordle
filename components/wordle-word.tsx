@@ -1,13 +1,29 @@
 import type { ComponentProps } from "react"
 import { cn } from "@/lib/utils"
 import { feedbackLabel } from "@/lib/tree"
-import styles from "./feedback.module.css"
 
 type WordleWordProps = Omit<ComponentProps<"span">, "children"> & {
   word: string
   feedback?: string
   size?: "sm" | "md" | "lg"
 }
+
+const wordSizes = {
+  sm: { word: "gap-0.75 text-[0.6875rem]", tile: "size-4.5" },
+  md: { word: "gap-1 text-sm", tile: "size-7" },
+  lg: { word: "gap-1.25 text-xl", tile: "size-10" },
+} as const
+
+export const feedbackPalette = {
+  states: ["#787c7e", "#c9b458", "#6aaa64"],
+  text: "#fff",
+} as const
+
+const feedbackClasses = [
+  "border-transparent bg-[#787c7e] text-[#fff]",
+  "border-transparent bg-[#c9b458] text-[#fff]",
+  "border-transparent bg-[#6aaa64] text-[#fff]",
+] as const
 
 export function WordleWord({
   word,
@@ -17,6 +33,7 @@ export function WordleWord({
   ...props
 }: WordleWordProps) {
   const letters = [...word.toUpperCase()]
+  const { word: wordClass, tile: tileClass } = wordSizes[size]
   return (
     <span
       {...props}
@@ -26,16 +43,18 @@ export function WordleWord({
           ? word.toUpperCase() + "：" + feedbackLabel(feedback)
           : word.toUpperCase()
       }
-      className={cn(styles.word, styles[size], className)}
+      className={cn("inline-flex shrink-0", wordClass, className)}
     >
       {letters.map((letter, i) => (
         <span
           key={i}
           aria-hidden
           className={cn(
-            styles.tile,
-            feedback &&
-              styles[["absent", "present", "correct"][Number(feedback[i])]]
+            "inline-flex items-center justify-center rounded-sm border leading-none font-bold",
+            tileClass,
+            feedback
+              ? feedbackClasses[Number(feedback[i])]
+              : "border-border text-foreground"
           )}
         >
           {letter}

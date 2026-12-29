@@ -7,7 +7,7 @@ import { WordleHistory, type HistoryRow } from "@/components/wordle-history"
 import { WordleFeedback } from "@/components/wordle-feedback"
 import { WordleWord } from "@/components/wordle-word"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Card,
   CardAction,
@@ -176,24 +176,32 @@ export function WordleExplorer({ data }: { data: TreeData }) {
       <main className="mx-auto flex min-h-svh max-w-7xl flex-col gap-4 bg-background p-4 text-foreground lg:p-6">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-base font-medium">Wordle</h1>
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label="切换明暗主题"
-                  onClick={() =>
-                    setTheme(resolvedTheme === "dark" ? "light" : "dark")
-                  }
-                />
-              }
+          <div className="flex items-center gap-2">
+            <a
+              href="https://github.com/SilianZ/uc-wordle"
+              className={buttonVariants({ variant: "outline", size: "sm" })}
             >
-              <Sun className="hidden dark:block" data-icon="inline-start" />
-              <Moon className="dark:hidden" data-icon="inline-start" />
-            </TooltipTrigger>
-            <TooltipContent>切换明暗主题</TooltipContent>
-          </Tooltip>
+              GitHub
+            </a>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    aria-label="切换明暗主题"
+                    onClick={() =>
+                      setTheme(resolvedTheme === "dark" ? "light" : "dark")
+                    }
+                  />
+                }
+              >
+                <Sun className="hidden dark:block" data-icon="inline-start" />
+                <Moon className="dark:hidden" data-icon="inline-start" />
+              </TooltipTrigger>
+              <TooltipContent>切换明暗主题</TooltipContent>
+            </Tooltip>
+          </div>
         </header>
         <div className="flex flex-col items-start gap-4 sm:flex-row">
           <aside className="flex w-full min-w-0 flex-col gap-4 sm:w-80 sm:shrink-0">

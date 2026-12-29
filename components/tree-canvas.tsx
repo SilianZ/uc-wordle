@@ -10,9 +10,7 @@ import {
 } from "react"
 import { useTheme } from "next-themes"
 import { Download, Focus, Minus, Plus } from "lucide-react"
-import { cn } from "@/lib/utils"
-import { drawWordleWord } from "@/components/wordle-word"
-import feedbackStyles from "./feedback.module.css"
+import { drawWordleWord, feedbackPalette } from "@/components/wordle-word"
 import { CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import {
@@ -278,10 +276,8 @@ export function TreeCanvas({
           {
             border: colors.border,
             foreground: colors.foreground,
-            tileText: token("--feedback-text"),
-            states: ["absent", "present", "correct"].map((state) =>
-              token("--feedback-" + state)
-            ),
+            tileText: feedbackPalette.text,
+            states: [...feedbackPalette.states],
           }
         )
         context.fillStyle = colors.muted
@@ -380,10 +376,7 @@ export function TreeCanvas({
   return (
     <div className="flex flex-col gap-(--card-spacing)">
       <div
-        className={cn(
-          "relative h-112 shrink-0 overflow-hidden bg-background sm:h-128",
-          feedbackStyles.palette
-        )}
+        className="relative h-112 shrink-0 overflow-hidden bg-background sm:h-128"
         ref={wrapper}
       >
         <canvas
